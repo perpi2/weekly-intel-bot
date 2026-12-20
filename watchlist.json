@@ -1,0 +1,63 @@
+{
+  "alert_move_pct": 4.0,
+  "trigger_keywords": [
+    "acquire",
+    "acquisition",
+    "merger",
+    "divest",
+    "buyout",
+    "takeover",
+    "förvärv",
+    "förvärvar",
+    "uppköp",
+    "bud",
+    "avyttrar",
+    "partnership",
+    "ceo",
+    "guidance"
+  ],
+  "targets": [
+    {
+      "name": "Hexagon AB",
+      "ticker": "HEXA-B.ST",
+      "sector": "Precision Measurement & Autonomy",
+      "queries": [
+        "Hexagon AB acquisition OR strategy",
+        "Hexagon AB M&A OR earnings"
+      ]
+    },
+    {
+      "name": "Sandvik AB",
+      "ticker": "SAND.ST",
+      "sector": "Industrial Engineering & Mining Tech",
+      "queries": [
+        "Sandvik acquisition OR M&A",
+        "Sandvik quarterly report OR guidance"
+      ]
+    },
+    {
+      "name": "Vitec Software Group",
+      "ticker": "VIT-B.ST",
+      "sector": "Vertical Software Serial Acquirer",
+      "queries": [
+        "Vitec Software acquisition OR förvärv"
+      ]
+    },
+    {
+      "name": "Mycronic AB",
+      "ticker": "MYCR.ST",
+      "sector": "High-Precision Electronics & Metrology",
+      "queries": [
+        "Mycronic AB acquisition OR order"
+      ]
+    },
+    {
+      "name": "Lifco AB",
+      "ticker": "LIFCO-B.ST",
+      "sector": "Nordic Compounder & Niche M&A",
+      "queries": [
+        "Lifco acquisition OR förvärv"
+      ]
+    }
+  ]
+}
