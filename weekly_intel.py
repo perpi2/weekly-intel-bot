@@ -571,40 +571,70 @@ def render_html_report(
   <title>Weekly M&amp;A &amp; Market Intel Delta Brief</title>
   <style>
     :root {{
-      --navy:#0b1f33; --navy-2:#16324f; --bg:#f3f6fa; --card:#fff;
-      --border:#e2e8f0; --text:#0f172a; --muted:#64748b;
+      --navy:#0F2537; --navy-2:#1D3245; --bg:#F8FAFC; --card:#FFFFFF;
+      --surface-container:#F1F5F9; --border:#E2E8F0; --outline:#CBD5E1;
+      --text:#0F172A; --muted:#64748B;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }}
     * {{ box-sizing:border-box; margin:0; padding:0; }}
-    body {{ font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }}
-    header {{ background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff; padding:22px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }}
-    header h1 {{ font-size:20px; font-weight:700; }}
-    header p {{ font-size:12.5px; color:#cbd5e1; margin-top:2px; }}
-    .hdr-pill {{ background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:6px 14px; font-size:12px; }}
-    main {{ max-width:1180px; margin:22px auto; padding:0 24px 48px; }}
-    .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:18px; }}
-    .kpi {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:15px 18px; }}
-    .kpi-label {{ font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:var(--muted); font-weight:600; }}
-    .kpi-val {{ font-size:24px; font-weight:700; color:var(--navy); margin-top:4px; }}
-    .card {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:18px; overflow-x:auto; }}
-    .card h2 {{ font-size:15px; color:var(--navy); margin-bottom:12px; }}
+    body {{
+      font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }}
+    header {{
+      position:sticky; top:0; z-index:30;
+      background:#FFFFFF; color:var(--text); padding:16px 32px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+      border-bottom:1px solid var(--border); box-shadow:none;
+    }}
+    header h1 {{ font-size:18px; font-weight:600; letter-spacing:-0.015em; color:var(--navy); }}
+    header p {{ font-size:12.5px; color:var(--muted); margin-top:2px; }}
+    .hdr-pill {{
+      background:var(--surface-container); border:1px solid var(--border);
+      border-radius:6px; padding:5px 12px; font-size:12px; color:var(--navy); font-weight:500;
+    }}
+    main {{ max-width:1180px; margin:24px auto; padding:0 24px 48px; }}
+    .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:20px; }}
+    .kpi {{ background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px 18px; box-shadow:none; }}
+    .kpi-label {{ font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:600; }}
+    .kpi-val {{
+      font-size:26px; font-weight:600; letter-spacing:-0.02em; color:var(--navy);
+      margin-top:4px; font-variant-numeric:tabular-nums lining-nums;
+    }}
+    .card {{ background:var(--card); border:1px solid var(--border); border-radius:8px; padding:18px 20px; margin-bottom:18px; overflow-x:auto; box-shadow:none; }}
+    .card h2 {{ font-size:15px; font-weight:600; letter-spacing:-0.01em; color:var(--navy); margin-bottom:12px; }}
     .card ul {{ padding-left:18px; }}
     .card li {{ margin-bottom:7px; font-size:13.5px; }}
     table {{ width:100%; border-collapse:collapse; font-size:13px; }}
-    th {{ text-align:left; padding:9px 10px; border-bottom:2px solid var(--border); font-size:11px; text-transform:uppercase; color:var(--muted); }}
-    td {{ padding:9px 10px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }}
+    th {{
+      text-align:left; padding:10px 10px; border-bottom:1px solid var(--outline);
+      background:var(--bg); font-size:11px; font-weight:600; letter-spacing:0.04em;
+      text-transform:uppercase; color:var(--muted);
+    }}
+    td {{ padding:10px 10px; border-bottom:1px solid var(--border); vertical-align:middle; }}
     .sub {{ font-size:11.5px; color:var(--muted); }}
-    .num {{ text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }}
-    .cf-pos {{ background:#ecfdf5; color:#15803d; }}
-    .cf-strong-pos {{ background:#dcfce7; color:#15803d; font-weight:700; }}
-    .cf-neg {{ background:#fef2f2; color:#b91c1c; }}
-    .cf-strong-neg {{ background:#fee2e2; color:#b91c1c; font-weight:700; }}
-    .pill {{ display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; }}
-    .pill-PASS {{ background:#dcfce7; color:#15803d; }}
-    .pill-ALERT {{ background:#fee2e2; color:#b91c1c; }}
-    .cite-pill {{ display:inline-block; background:#ede9fe; color:#5b21b6; font-size:11px; font-weight:700; padding:1px 7px; border-radius:6px; white-space:nowrap; }}
-    .trig-pill {{ display:inline-block; background:#fef3c7; color:#b45309; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:5px; margin-left:6px; text-transform:uppercase; }}
-    a {{ color:#0369a1; text-decoration:none; }}
-    a:hover {{ text-decoration:underline; }}
+    .num {{ text-align:right; font-variant-numeric:tabular-nums lining-nums; font-weight:600; }}
+    code {{ font-family:var(--mono); font-size:12px; background:var(--surface-container); color:var(--navy); padding:2px 6px; border-radius:4px; }}
+    .cf-pos {{ background:#ECFDF5; color:#065F46; }}
+    .cf-strong-pos {{ background:#ECFDF5; color:#065F46; font-weight:700; }}
+    .cf-neg {{ background:#FEF2F2; color:#991B1B; }}
+    .cf-strong-neg {{ background:#FEF2F2; color:#991B1B; font-weight:700; }}
+    .pill {{ display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:600; }}
+    .pill-PASS {{ background:#ECFDF5; color:#065F46; }}
+    .pill-ALERT {{ background:#FEF2F2; color:#991B1B; }}
+    .cite-pill {{
+      display:inline-block; background:#E8F2FF; color:#0F2537;
+      font-family:var(--mono); font-size:11px; font-weight:500;
+      padding:1px 7px; border-radius:4px; white-space:nowrap;
+    }}
+    .trig-pill {{
+      display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #FDE68A;
+      font-size:10.5px; font-weight:600; padding:1px 6px; border-radius:4px;
+      margin-left:6px; text-transform:uppercase;
+    }}
+    a {{ color:#0F2537; text-decoration:underline; text-decoration-color:#CBD5E1; font-weight:500; }}
+    a:hover {{ text-decoration-color:#0F2537; }}
   </style>
 </head>
 <body>
