@@ -1,5 +1,40 @@
 {
-  "last_run_utc": null,
-  "prices": {},
-  "seen_articles": []
+  "last_run_utc": "2026-12-21 13:44 UTC",
+  "prices": {
+    "HEXA-B.ST": 108.35,
+    "SAND.ST": 345.2,
+    "VIT-B.ST": 291.8,
+    "MYCR.ST": 315.0,
+    "LIFCO-B.ST": 309.2
+  },
+  "seen_articles": [
+    "4c8c7cc1bbccdda9",
+    "a4f4469e80f64218",
+    "276562301ce39239",
+    "35c768d0bd323316",
+    "f6812d7391972c30",
+    "2e3acd9cf5547ef0",
+    "da2541ae5e3ac576",
+    "be92eb1c639fce48",
+    "487184960dfe06ec",
+    "1aa13a2577292523",
+    "9544a0d60bb694dd",
+    "fd8469af97c955bf",
+    "50b6f7844de3c9ac",
+    "0a26e70e2771ed5b",
+    "4ca9619b89a96a77",
+    "eb1e590d100306bc",
+    "130fffcfac93c933",
+    "0398a0b494fd86d4",
+    "133b09bd3638e033",
+    "fc69afbfaf3b0fcd",
+    "4cbdd391a9ad3cf5",
+    "621cab5f31316bba",
+    "ea25f13d30126f41",
+    "8197ac4030a8bcad",
+    "a3206b2e1899a2d8",
+    "195928c36defc78c",
+    "f85610465a36eaf6",
+    "2039f76233175657"
+  ]
 }
